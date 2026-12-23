@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #4F46E5;
+  --primary-dark: #1E1B4B;
+  --accent: #F59E0B;
+  --canvas: #F4F5FA;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+  background-color: var(--canvas);
+  color: #0F172A;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(79, 70, 229, 0.22);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(79, 70, 229, 0.48);
+}
+
+/* Upgrade Card Dreamy Gradient (Rebranded Indigo -> Warm Amber) */
+.upgrade-card-bg {
+  background:
+    radial-gradient(circle at 75% 18%, rgba(165, 180, 252, 0.65) 0%, rgba(165, 180, 252, 0) 52%),
+    radial-gradient(circle at 22% 52%, rgba(199, 210, 254, 0.72) 0%, rgba(199, 210, 254, 0) 55%),
+    radial-gradient(circle at 50% 82%, rgba(253, 230, 138, 0.75) 0%, rgba(254, 243, 199, 0.42) 55%, rgba(224, 231, 255, 0.55) 100%),
+    linear-gradient(180deg, #DDE6FF 0%, #EAF0FF 38%, #FDE8C4 72%, #E2E7FA 100%);
+}
+
+/* Hatched Diagonal Accent Bar (1:1 Team Performance Highlight) */
+.striped-accent-bar {
+  background-color: #FBBF24;
+  background-image: repeating-linear-gradient(
+    -55deg,
+    rgba(255, 255, 255, 0.45),
+    rgba(255, 255, 255, 0.45) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+}
+
+/* Subtle Float Animation for 3D Prism */
+@keyframes crystalFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(1.2deg); }
+}
+.animate-crystal {
+  animation: crystalFloat 4.8s ease-in-out infinite;
+}
+
+/* Crisp SaaS Staggered Entrance */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.stagger-card {
+  opacity: 0;
+  animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.delay-1 { animation-delay: 0.04s; }
+.delay-2 { animation-delay: 0.08s; }
+.delay-3 { animation-delay: 0.12s; }
+.delay-4 { animation-delay: 0.16s; }
+.delay-5 { animation-delay: 0.20s; }
+.delay-6 { animation-delay: 0.24s; }
+.delay-7 { animation-delay: 0.28s; }
+
+/* Interactive Card Lift */
+.bento-card {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.24s ease;
+}
+.bento-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -8px rgba(79, 70, 229, 0.10), 0 4px 10px -4px rgba(30, 27, 75, 0.04);
+  border-color: rgba(79, 70, 229, 0.18);
+}
+
+/* Tooltip for Icon-Only Sidebar */
+.rail-tooltip {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-6px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.rail-item:hover .rail-tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Tabular numbers for KPI & countdown */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Modal & Drawer transitions */
+.panel-backdrop {
+  transition: opacity 0.22s ease;
+}
+.modal-box {
+  animation: fadeSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+.drawer-box {
+  animation: slideInRight 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Progress bar smooth growth */
+.progress-fill {
+  transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary) !important;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stagger-card { opacity: 1; }
+  .stagger-card, .animate-crystal, .modal-box, .drawer-box { animation: none; }
+  .bento-card, .panel-backdrop, .progress-fill, #sidebar { transition: none; }
+}
